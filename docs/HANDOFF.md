@@ -8,10 +8,19 @@ BT-000 已獨立審查通過；使用者正式授權 BT-001 範圍但未授權�
 - 首次 commit 891ea0d695ab565467d5db0225f9b2cb9a1f01ea；完整 main 650d7457a696038b8a569a085edea1842959ee31；CI 51339450750，3/3 通過。
 - 私人庫及六部門職責草案；雙子代理活動時間重疊證據與各自草案完整保留在 docs/BT-000.md。BT-000 沒有正式玩法。
 ## BT-001 交付證據
-- 分工與 task ID、啟動/完成時間、成果 SHA256 見 docs/BT-001.md。
+- 分工：/root/bt001_core（核心，13:31:35–13:33:39 UTC）、/root/bt001_ui（介面，13:31:48–13:35:19 UTC、續查觸控至13:47:25）、/root/bt001_qa（獨立QA，13:40:08–13:41:40 UTC）。皆 requested high、模型繼承且無獨立底層遙測；各原始回執、成果 SHA256、驗證證據見 docs/BT-001.md。
 - 2026-12-23 使用者正式要求永久交接制度，已寫入 AGENTS.md。
-- 已完成：一日原型、獨立工程、介面、QA、策略比較；等待 GitHub PR/CI 完成後補入實際連結與驗證快照。
+- 已完成：一日原型、獨立工程、介面、QA、策略比較、離線試玩及實作快照 PR CI。
 - 已定案：本批原型範圍及永久交接制度。暫定：所有數值。待驗證：真人試玩、實體 iOS/Android、正式平衡。已淘汰：BT-000 的 BT-001 未授權狀態。
 - 下一步：首席企劃獨立審查，再由 Creative Director 驗收；無授權不得合併、部署、接下一批。
 - 離線試玩：npm run build 後 node scripts/export-playtest.mjs 可產生單檔 HTML；由 Chromium offline/file URL 執行首次三杯驗證，無 HTTP 請求。不使用 GitHub Pages 或外部伺服器。
 - 已知限制：極快零間隔 CDP 觸控模擬中曾缺少瀏覽器合成 click；需實機測試。自動策略結果非最佳解或趣味證明。
+
+## BT-001 正式版本／CI 回填（2026-12-23）
+- 開發分支：dev/BT-001-prototype；main 保持 650d7457a696038b8a569a085edea1842959ee31。
+- 實作 commit：040ff36e8317c532373e105f4e2e759a6983d0c1。
+- Draft PR #1：https://github.com/SyzDesignLab/bubble-tea-orbit/pull/1 ，open、未合併。
+- 實作快照 PR CI 51368319298：https://github.com/SyzDesignLab/bubble-tea-orbit/actions/runs/51368319298 ，成功，22/22、0 fail、Vite build；job 158706277608 日誌確認測試用合併快照對應 exact head 與 base，未實際合併 main。
+- 本機 npm ci/typecheck/test 22/22/build；桌機與手機 Chromium 模擬，手機單獨按鈕與有間隔 cancel→swipe→tap 40→39→38。離線檔 SHA256 731ae644d1b3b4bf0109efe711f2a12e03507636983efc4ea0c5fbb3ecefae60，無外部 HTTP 請求；待真人驗收。
+- 本次回填為純交接文件變更。交接文件不能內含其自身的 commit SHA；最新分支 SHA 和回填後 CI 請依 PR #1 Head/Checks 核對（最終交付回報／PR 說明記錄該 SHA 與 CI）。實作快照不變。
+- 可直接貼新對話：請獨立審查 SyzDesignLab/bubble-tea-orbit 的 BT-001 PR #1 最新 head，先讀 AGENTS.md、HANDOFF.md、GDD.md、DECISIONS.md、BT-001.md、BALANCE.md、TEST_PLAN.md；核對五配方、行動時間/新鮮度、精確批次、經濟、三策略、手機桌面與離線試玩，區分實際自動化測試和玩家驗收。所有數值暫定，僅審查、不修改、不合併、不部署、不啟動 BT-002。
