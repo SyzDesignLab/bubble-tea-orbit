@@ -4,4 +4,5 @@
 | BT-000 | 已完成／首席企劃審查通過 | 私人庫、文件、CI、兩個唯讀代理 | 無 |
 | BT-001 | 已授權／原型交付待獨立審查 | 一日可遊玩、核心與 UI、獨立 QA、策略比較、CI | BT-000、Creative Director 授權 |
 | BT-001.1 | 已授權／版面修正待獨立審查 | 360×640 等比舞台、八尺寸驗收、離線檔 | BT-001 既有 Draft PR #1 |
-BT-001 分支 dev/BT-001-prototype；不含正式玩法、合併、部署或其他專案。PR 和 CI 以 GitHub 最新 head 為準。後續批次均未授權。
+| BT-001.3 | 已授權／遠端驗證中 | Public、GitHub Pages、noreply、CI 版本映射 | BT-001.1 CI 通過 |
+BT-001 分支 dev/BT-001-prototype；不含正式玩法、合併、部署或其他專案。PR 和 CI 以 GitHub 最新 head 為準。BT-001.3 已另獲公開庫與 Pages 試玩授權；其他後續批次均未授權。
