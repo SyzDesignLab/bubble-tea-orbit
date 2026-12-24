@@ -38,3 +38,14 @@ BT-000 已獨立審查通過；使用者正式授權 BT-001 範圍但未授權�
 - PR CI 51502555679（https://github.com/SyzDesignLab/bubble-tea-orbit/actions/runs/51502555679），job 159164445768 成功。日誌證實測試用 merge snapshot 1cbf6210f44e6da71a81eb7249910d6704f5b2a7 對應上述 head/base；22/22、0 fail，tsc --noEmit＋Vite build 成功，未實際合併 main。
 - 本機八尺寸 8/8、22/22、Typecheck/Build 通過；已交付離線試玩、16 PNG 與原始 JSON。只回填文件，遊戲程式不變；最新文件 commit 與 CI 以 PR Head/Checks 核對。
 - 最新交接指令：請獨立審查 BT-001.1 PR #1 最新 head，閱讀 AGENTS、HANDOFF、GDD、DECISIONS、BT-001.1、TEST_PLAN、docs/qa/bt0011-viewport-results.json；核對 360×640、9:16、八尺寸、滑鼠/觸控座標和核心規則不變，區分瀏覽器模擬與實機驗收。BT-001.3 已另獲私人試玩部署授權，須確認本批最新 CI 通過、完成空白安全驗證後才可部署；不可合併、公開或付費。
+
+
+## BT-001.3 GitHub Pages（2026-12-24 建置中）
+- 基準 cbb440baba15c67a38393821dfdc06dc0d9e6dec，PR CI 51502812359（22/22、Typecheck/Build）；main 650d7457a696038b8a569a085edea1842959ee31，dev/BT-001-prototype，Draft PR #1 未合併。
+- 已定案：Cloudflare 已取消；公開本庫及免費 GitHub Pages 已獲授權；既有個人 Email 曝光已明確接受，不重寫歷史；新 commit 使用 noreply author/committer。其他敏感資料仍禁止。
+- 已操作：本庫 Public、Pages Source GitHub Actions，github-pages 環境僅允許 dev/BT-001-prototype（1 branch／0 tags）。
+- 代理：/root/bt0013_public_audit 完成歷史唯讀審查；/root/bt0013_pages_review DevOps 方案及工作流程、JS 測試文字稿，新增 2/2 測試及 YAML 結構檢查通過；兩者 requested high、繼承模型且無獨立底層遙測。根代理負責實際設定／整合。詳細見 docs/BT-001.3.md。
+- 開發同一分支 push 的精確 SHA 先測試、Typecheck、Build、Pages 路徑驗證及 dist artifact，部署前再核對最新分支 SHA；部署串行並比對上線 build-info.json。固定網址 https://syzdesignlab.github.io/bubble-tea-orbit/ 尚待遠端 CI 與線上操作驗證。未確認不得宣稱完成。
+- 交接指令：請獨立審查 SyzDesignLab/bubble-tea-orbit BT-001.3 PR #1 最新 head，先讀 AGENTS、HANDOFF、GDD、DECISIONS、TEST_PLAN、BT-001.3，核對 Public、Pages 部署環境／CI 和 live build-info SHA、noreply metadata、固定 9:16 手機與電腦操作，不合併、不付費、不啟動新批次。
+
+- root 本地整合已通過 24/24、Typecheck、正常與 Pages 專用 Build；模擬 SHA 標記通過。遠端部署仍待驗證。
