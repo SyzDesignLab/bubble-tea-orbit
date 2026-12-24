@@ -1,23 +1,80 @@
 name: BT CI
 on:
   push:
-    branches: [main]
+    branches: [main, dev/BT-001-prototype]
   pull_request:
     branches: [main]
 permissions:
   contents: read
 concurrency:
   group: bt-ci-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: ${{ github.ref != 'refs/heads/dev/BT-001-prototype' }}
 jobs:
   bootstrap:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Confirm exact pushed SHA
+        if: github.event_name == 'push'
+        run: test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
       - run: npm ci --no-audit --no-fund
       - run: npm test
+      - run: npm run typecheck
       - run: npm run build
+      - name: Build Pages project path
+        if: github.event_name == 'push' && github.repository == 'SyzDesignLab/bubble-tea-orbit' && github.ref == 'refs/heads/dev/BT-001-prototype'
+        run: npm run build -- --base=/bubble-tea-orbit/
+      - name: Validate Pages assets and stamp exact SHA
+        if: github.event_name == 'push' && github.repository == 'SyzDesignLab/bubble-tea-orbit' && github.ref == 'refs/heads/dev/BT-001-prototype'
+        run: node scripts/pages-build-info.mjs
+      - name: Upload only validated static game assets
+        if: github.event_name == 'push' && github.repository == 'SyzDesignLab/bubble-tea-orbit' && github.ref == 'refs/heads/dev/BT-001-prototype'
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+          retention-days: 1
+  deploy:
+    if: github.event_name == 'push' && github.repository == 'SyzDesignLab/bubble-tea-orbit' && github.ref == 'refs/heads/dev/BT-001-prototype'
+    needs: bootstrap
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    concurrency:
+      group: bt-pages-deploy
+      cancel-in-progress: false
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Reject stale development SHA
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          latest=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/dev/BT-001-prototype" --jq '.object.sha')
+          test "$latest" = "$GITHUB_SHA"
+      - name: Deploy tested artifact to Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+      - name: Record deployment SHA
+        run: |
+          printf 'Published commit: %s\nCI: %s/%s/actions/runs/%s\nURL: %s\n' "$GITHUB_SHA" "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" 'https://syzdesignlab.github.io/bubble-tea-orbit/' >> "$GITHUB_STEP_SUMMARY"
+      - name: Verify live Pages SHA
+        run: |
+          for attempt in $(seq 1 12); do
+            if curl --silent --show-error --fail --max-time 10 "https://syzdesignlab.github.io/bubble-tea-orbit/build-info.json?sha=$GITHUB_SHA&attempt=$attempt" | jq -e --arg sha "$GITHUB_SHA" --arg run "$GITHUB_RUN_ID" '.sha == $sha and .runId == $run' >/dev/null; then
+              echo "Pages deployed and SHA verified: $GITHUB_SHA"
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "::error::Deployment finished but live SHA was not verified"
+          exit 1
