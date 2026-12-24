@@ -1,0 +1,844 @@
+{
+  "cases": [
+    {
+      "name": "320x568",
+      "touch": true,
+      "initial": {
+        "width": 319.5,
+        "height": 568,
+        "x": 0.25,
+        "y": 0,
+        "scale": 0.8875,
+        "logical": [
+          360,
+          640
+        ],
+        "controlCount": 10,
+        "overflow": [
+          320,
+          568,
+          320,
+          568
+        ],
+        "relativeGeometry": true
+      },
+      "settlement": {
+        "width": 319.5,
+        "height": 568,
+        "x": 0.25,
+        "y": 0,
+        "scale": 0.8875,
+        "logical": [
+          360,
+          640
+        ],
+        "controlCount": 1,
+        "overflow": [
+          320,
+          568,
+          320,
+          568
+        ],
+        "relativeGeometry": true
+      },
+      "geomVariants": [
+        {
+          "width": 319.5,
+          "height": 568,
+          "x": 0.25,
+          "y": 0,
+          "scale": 0.8875,
+          "logical": [
+            360,
+            640
+          ],
+          "controlCount": 10,
+          "overflow": [
+            320,
+            568,
+            320,
+            568
+          ],
+          "relativeGeometry": false
+        },
+        {
+          "width": 319.5,
+          "height": 568,
+          "x": 0.25,
+          "y": 0,
+          "scale": 0.8875,
+          "logical": [
+            360,
+            640
+          ],
+          "controlCount": 10,
+          "overflow": [
+            320,
+            568,
+            320,
+            568
+          ],
+          "relativeGeometry": false
+        }
+      ],
+      "flows": "make 331/39; refill 326/38; cancel/short 40; drag 39; inverse button 38; 40-turn settlement 226/-74; restart 226/40",
+      "status": "pass"
+    },
+    {
+      "name": "360x640",
+      "touch": true,
+      "initial": {
+        "width": 360,
+        "height": 640,
+        "x": 0,
+        "y": 0,
+        "scale": 1,
+        "logical": [
+          360,
+          640
+        ],
+        "controlCount": 10,
+        "overflow": [
+          360,
+          640,
+          360,
+          640
+        ],
+        "relativeGeometry": true
+      },
+      "settlement": {
+        "width": 360,
+        "height": 640,
+        "x": 0,
+        "y": 0,
+        "scale": 1,
+        "logical": [
+          360,
+          640
+        ],
+        "controlCount": 1,
+        "overflow": [
+          360,
+          640,
+          360,
+          640
+        ],
+        "relativeGeometry": true
+      },
+      "geomVariants": [
+        {
+          "width": 360,
+          "height": 640,
+          "x": 0,
+          "y": 0,
+          "scale": 1,
+          "logical": [
+            360,
+            640
+          ],
+          "controlCount": 10,
+          "overflow": [
+            360,
+            640,
+            360,
+            640
+          ],
+          "relativeGeometry": false
+        },
+        {
+          "width": 360,
+          "height": 640,
+          "x": 0,
+          "y": 0,
+          "scale": 1,
+          "logical": [
+            360,
+            640
+          ],
+          "controlCount": 10,
+          "overflow": [
+            360,
+            640,
+            360,
+            640
+          ],
+          "relativeGeometry": false
+        }
+      ],
+      "flows": "make 331/39; refill 326/38; cancel/short 40; drag 39; inverse button 38; 40-turn settlement 226/-74; restart 226/40",
+      "status": "pass"
+    },
+    {
+      "name": "390x844",
+      "touch": true,
+      "initial": {
+        "width": 390,
+        "height": 693.3333740234375,
+        "x": 0,
+        "y": 75.33331298828125,
+        "scale": 1.0833333333333333,
+        "logical": [
+          360,
+          640
+        ],
+        "controlCount": 10,
+        "overflow": [
+          390,
+          844,
+          390,
+          844
+        ],
+        "relativeGeometry": true
+      },
+      "settlement": {
+        "width": 390,
+        "height": 693.3333740234375,
+        "x": 0,
+        "y": 75.33331298828125,
+        "scale": 1.0833333333333333,
+        "logical": [
+          360,
+          640
+        ],
+        "controlCount": 1,
+        "overflow": [
+          390,
+          844,
+          390,
+          844
+        ],
+        "relativeGeometry": true
+      },
+      "geomVariants": [
+        {
+          "width": 390,
+          "height": 693.3333740234375,
+          "x": 0,
+          "y": 75.33331298828125,
+          "scale": 1.0833333333333333,
+          "logical": [
+            360,
+            640
+          ],
+          "controlCount": 10,
+          "overflow": [
+            390,
+            844,
+            390,
+            844
+          ],
+          "relativeGeometry": false
+        },
+        {
+          "width": 390,
+          "height": 693.3333740234375,
+          "x": 0,
+          "y": 75.33331298828125,
+          "scale": 1.0833333333333333,
+          "logical": [
+            360,
+            640
+          ],
+          "controlCount": 10,
+          "overflow": [
+            390,
+            844,
+            390,
+            844
+          ],
+          "relativeGeometry": false
+        }
+      ],
+      "flows": "make 331/39; refill 326/38; cancel/short 40; drag 39; inverse button 38; 40-turn settlement 226/-74; restart 226/40",
+      "status": "pass"
+    },
+    {
+      "name": "430x932",
+      "touch": true,
+      "initial": {
+        "width": 430,
+        "height": 764.4444580078125,
+        "x": 0,
+        "y": 83.77777099609375,
+        "scale": 1.1944444444444444,
+        "logical": [
+          360,
+          640
+        ],
+        "controlCount": 10,
+        "overflow": [
+          430,
+          932,
+          430,
+          932
+        ],
+        "relativeGeometry": true
+      },
+      "settlement": {
+        "width": 430,
+        "height": 764.4444580078125,
+        "x": 0,
+        "y": 83.77777099609375,
+        "scale": 1.1944444444444444,
+        "logical": [
+          360,
+          640
+        ],
+        "controlCount": 1,
+        "overflow": [
+          430,
+          932,
+          430,
+          932
+        ],
+        "relativeGeometry": true
+      },
+      "geomVariants": [
+        {
+          "width": 430,
+          "height": 764.4444580078125,
+          "x": 0,
+          "y": 83.77777099609375,
+          "scale": 1.1944444444444444,
+          "logical": [
+            360,
+            640
+          ],
+          "controlCount": 10,
+          "overflow": [
+            430,
+            932,
+            430,
+            932
+          ],
+          "relativeGeometry": false
+        },
+        {
+          "width": 430,
+          "height": 764.4444580078125,
+          "x": 0,
+          "y": 83.77777099609375,
+          "scale": 1.1944444444444444,
+          "logical": [
+            360,
+            640
+          ],
+          "controlCount": 10,
+          "overflow": [
+            430,
+            932,
+            430,
+            932
+          ],
+          "relativeGeometry": false
+        }
+      ],
+      "flows": "make 331/39; refill 326/38; cancel/short 40; drag 39; inverse button 38; 40-turn settlement 226/-74; restart 226/40",
+      "status": "pass"
+    },
+    {
+      "name": "844x390",
+      "touch": true,
+      "initial": {
+        "width": 219.375,
+        "height": 390,
+        "x": 312.3125,
+        "y": 0,
+        "scale": 0.609375,
+        "logical": [
+          360,
+          640
+        ],
+        "controlCount": 10,
+        "overflow": [
+          844,
+          390,
+          844,
+          390
+        ],
+        "relativeGeometry": true
+      },
+      "settlement": {
+        "width": 219.375,
+        "height": 390,
+        "x": 312.3125,
+        "y": 0,
+        "scale": 0.609375,
+        "logical": [
+          360,
+          640
+        ],
+        "controlCount": 1,
+        "overflow": [
+          844,
+          390,
+          844,
+          390
+        ],
+        "relativeGeometry": true
+      },
+      "geomVariants": [
+        {
+          "width": 219.375,
+          "height": 390,
+          "x": 312.3125,
+          "y": 0,
+          "scale": 0.609375,
+          "logical": [
+            360,
+            640
+          ],
+          "controlCount": 10,
+          "overflow": [
+            844,
+            390,
+            844,
+            390
+          ],
+          "relativeGeometry": false
+        },
+        {
+          "width": 219.375,
+          "height": 390,
+          "x": 312.3125,
+          "y": 0,
+          "scale": 0.609375,
+          "logical": [
+            360,
+            640
+          ],
+          "controlCount": 10,
+          "overflow": [
+            844,
+            390,
+            844,
+            390
+          ],
+          "relativeGeometry": false
+        }
+      ],
+      "flows": "make 331/39; refill 326/38; cancel/short 40; drag 39; inverse button 38; 40-turn settlement 226/-74; restart 226/40",
+      "status": "pass"
+    },
+    {
+      "name": "768x1024",
+      "touch": true,
+      "initial": {
+        "width": 576,
+        "height": 1024,
+        "x": 96,
+        "y": 0,
+        "scale": 1.6,
+        "logical": [
+          360,
+          640
+        ],
+        "controlCount": 10,
+        "overflow": [
+          768,
+          1024,
+          768,
+          1024
+        ],
+        "relativeGeometry": true
+      },
+      "settlement": {
+        "width": 576,
+        "height": 1024,
+        "x": 96,
+        "y": 0,
+        "scale": 1.6,
+        "logical": [
+          360,
+          640
+        ],
+        "controlCount": 1,
+        "overflow": [
+          768,
+          1024,
+          768,
+          1024
+        ],
+        "relativeGeometry": true
+      },
+      "geomVariants": [
+        {
+          "width": 576,
+          "height": 1024,
+          "x": 96,
+          "y": 0,
+          "scale": 1.6,
+          "logical": [
+            360,
+            640
+          ],
+          "controlCount": 10,
+          "overflow": [
+            768,
+            1024,
+            768,
+            1024
+          ],
+          "relativeGeometry": false
+        },
+        {
+          "width": 576,
+          "height": 1024,
+          "x": 96,
+          "y": 0,
+          "scale": 1.6,
+          "logical": [
+            360,
+            640
+          ],
+          "controlCount": 10,
+          "overflow": [
+            768,
+            1024,
+            768,
+            1024
+          ],
+          "relativeGeometry": false
+        }
+      ],
+      "flows": "make 331/39; refill 326/38; cancel/short 40; drag 39; inverse button 38; 40-turn settlement 226/-74; restart 226/40",
+      "status": "pass"
+    },
+    {
+      "name": "1280x720",
+      "touch": false,
+      "initial": {
+        "width": 405,
+        "height": 720,
+        "x": 437.5,
+        "y": 0,
+        "scale": 1.125,
+        "logical": [
+          360,
+          640
+        ],
+        "controlCount": 10,
+        "overflow": [
+          1280,
+          720,
+          1280,
+          720
+        ],
+        "relativeGeometry": true
+      },
+      "settlement": {
+        "width": 405,
+        "height": 720,
+        "x": 437.5,
+        "y": 0,
+        "scale": 1.125,
+        "logical": [
+          360,
+          640
+        ],
+        "controlCount": 1,
+        "overflow": [
+          1280,
+          720,
+          1280,
+          720
+        ],
+        "relativeGeometry": true
+      },
+      "geomVariants": [
+        {
+          "width": 405,
+          "height": 720,
+          "x": 437.5,
+          "y": 0,
+          "scale": 1.125,
+          "logical": [
+            360,
+            640
+          ],
+          "controlCount": 10,
+          "overflow": [
+            1280,
+            720,
+            1280,
+            720
+          ],
+          "relativeGeometry": false
+        },
+        {
+          "width": 405,
+          "height": 720,
+          "x": 437.5,
+          "y": 0,
+          "scale": 1.125,
+          "logical": [
+            360,
+            640
+          ],
+          "controlCount": 10,
+          "overflow": [
+            1280,
+            720,
+            1280,
+            720
+          ],
+          "relativeGeometry": false
+        }
+      ],
+      "flows": "make 331/39; refill 326/38; cancel/short 40; drag 39; inverse button 38; 40-turn settlement 226/-74; restart 226/40",
+      "status": "pass"
+    },
+    {
+      "name": "1920x1080",
+      "touch": false,
+      "initial": {
+        "width": 607.5,
+        "height": 1080,
+        "x": 656.25,
+        "y": 0,
+        "scale": 1.6875,
+        "logical": [
+          360,
+          640
+        ],
+        "controlCount": 10,
+        "overflow": [
+          1920,
+          1080,
+          1920,
+          1080
+        ],
+        "relativeGeometry": true
+      },
+      "settlement": {
+        "width": 607.5,
+        "height": 1080,
+        "x": 656.25,
+        "y": 0,
+        "scale": 1.6875,
+        "logical": [
+          360,
+          640
+        ],
+        "controlCount": 1,
+        "overflow": [
+          1920,
+          1080,
+          1920,
+          1080
+        ],
+        "relativeGeometry": true
+      },
+      "geomVariants": [
+        {
+          "width": 607.5,
+          "height": 1080,
+          "x": 656.25,
+          "y": 0,
+          "scale": 1.6875,
+          "logical": [
+            360,
+            640
+          ],
+          "controlCount": 10,
+          "overflow": [
+            1920,
+            1080,
+            1920,
+            1080
+          ],
+          "relativeGeometry": false
+        },
+        {
+          "width": 607.5,
+          "height": 1080,
+          "x": 656.25,
+          "y": 0,
+          "scale": 1.6875,
+          "logical": [
+            360,
+            640
+          ],
+          "controlCount": 10,
+          "overflow": [
+            1920,
+            1080,
+            1920,
+            1080
+          ],
+          "relativeGeometry": false
+        }
+      ],
+      "flows": "make 331/39; refill 326/38; cancel/short 40; drag 39; inverse button 38; 40-turn settlement 226/-74; restart 226/40",
+      "status": "pass"
+    }
+  ],
+  "reference": {
+    "game": {
+      ".top-area": [
+        7.999999892543739,
+        5.999999785087478,
+        343.9999862455986,
+        96.00000515790053
+      ],
+      ".board-area": [
+        7.999999892543739,
+        105.99999656139966,
+        343.9999862455986,
+        284.00000343860034
+      ],
+      ".action-area": [
+        7.999999892543739,
+        393.9999862455986,
+        343.9999862455986,
+        240
+      ],
+      ".brand": [
+        7.999999892543739,
+        5.999999785087478,
+        343.9999862455986,
+        28.999999140349914
+      ],
+      ".top-stats": [
+        7.999999892543739,
+        36.999997421049734,
+        343.9999862455986,
+        24.000003438600352
+      ],
+      ".order-section": [
+        7.999999892543739,
+        62.99999828069983,
+        343.9999862455986,
+        39.00000343860035
+      ],
+      "[data-testid=\"ring-board\"]": [
+        50,
+        117.99999828069983,
+        260,
+        260
+      ],
+      ".board-caption": [
+        100.59375171930019,
+        378.00000687720075,
+        158.8124793683979,
+        11.999993122799296
+      ],
+      ".rotate-controls": [
+        7.999999892543739,
+        393.9999862455986,
+        343.9999862455986,
+        34.00002063160211
+      ],
+      ".refill-panel": [
+        7.999999892543739,
+        430.99997936839793,
+        343.9999862455986,
+        50
+      ],
+      ".port-controls": [
+        7.999999892543739,
+        498.9999862455986,
+        343.9999862455986,
+        34.00002063160211
+      ],
+      "[data-testid=\"make\"]": [
+        7.999999892543739,
+        535.9999793683979,
+        343.9999862455986,
+        35
+      ],
+      "[data-testid=\"notice\"]": [
+        7.999999892543739,
+        573.9999862455986,
+        343.9999862455986,
+        11.00001375440141
+      ],
+      ".freshness-legend": [
+        7.999999892543739,
+        621.9999587367959,
+        343.9999862455986,
+        12.000027508802818
+      ],
+      "[data-testid=\"rotate-ccw\"]": [
+        7.999999892543739,
+        393.9999862455986,
+        48.000002578950266,
+        34.00002063160211
+      ],
+      "[data-testid=\"rotate-cw\"]": [
+        303.9999862455986,
+        393.9999862455986,
+        48.000006877200704,
+        34.00002063160211
+      ],
+      "[data-testid=\"select-tea\"]": [
+        60,
+        393.9999862455986,
+        77.99999828069983,
+        34.00002063160211
+      ],
+      "[data-testid=\"select-flavor\"]": [
+        140.99999656139966,
+        393.9999862455986,
+        78.0000068772007,
+        34.00002063160211
+      ],
+      "[data-testid=\"select-topping\"]": [
+        221.9999931227993,
+        393.9999862455986,
+        78.0000068772007,
+        34.00002063160211
+      ],
+      "[data-testid=\"refill\"]": [
+        285.99999656139966,
+        440.99997936839793,
+        59.99998280699824,
+        30
+      ],
+      "[data-testid=\"port-0\"]": [
+        7.999999892543739,
+        498.9999862455986,
+        112.00000171930019,
+        34.00002063160211
+      ],
+      "[data-testid=\"port-2\"]": [
+        123.99999484209948,
+        498.9999862455986,
+        112.00000171930019,
+        34.00002063160211
+      ],
+      "[data-testid=\"port-4\"]": [
+        240,
+        498.9999862455986,
+        111.9999931227993,
+        34.00002063160211
+      ]
+    },
+    "settlement": {
+      ".settlement-heading": [
+        14.000000214912523,
+        11.999999570174957,
+        331.9999931227993,
+        79.59374656139966
+      ],
+      ".settlement-total": [
+        14.000000214912523,
+        105.59375171930019,
+        331.9999931227993,
+        86.59374828069983
+      ],
+      ".settlement-metrics": [
+        14.000000214912523,
+        206.18750343860037,
+        331.9999931227993,
+        301.00001375440144
+      ],
+      "[data-testid=\"restart\"]": [
+        14.000000214912523,
+        587.9999724911972,
+        331.9999931227993,
+        40
+      ]
+    }
+  }
+}

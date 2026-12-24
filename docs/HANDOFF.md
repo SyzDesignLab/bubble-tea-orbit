@@ -24,3 +24,11 @@ BT-000 已獨立審查通過；使用者正式授權 BT-001 範圍但未授權�
 - 本機 npm ci/typecheck/test 22/22/build；桌機與手機 Chromium 模擬，手機單獨按鈕與有間隔 cancel→swipe→tap 40→39→38。離線檔 SHA256 731ae644d1b3b4bf0109efe711f2a12e03507636983efc4ea0c5fbb3ecefae60，無外部 HTTP 請求；待真人驗收。
 - 本次回填為純交接文件變更。交接文件不能內含其自身的 commit SHA；最新分支 SHA 和回填後 CI 請依 PR #1 Head/Checks 核對（最終交付回報／PR 說明記錄該 SHA 與 CI）。實作快照不變。
 - 可直接貼新對話：請獨立審查 SyzDesignLab/bubble-tea-orbit 的 BT-001 PR #1 最新 head，先讀 AGENTS.md、HANDOFF.md、GDD.md、DECISIONS.md、BT-001.md、BALANCE.md、TEST_PLAN.md；核對五配方、行動時間/新鮮度、精確批次、經濟、三策略、手機桌面與離線試玩，區分實際自動化測試和玩家驗收。所有數值暫定，僅審查、不修改、不合併、不部署、不啟動 BT-002。
+
+## BT-001.1 版面修正（2026-12-24）
+- 開發基準：BT-001 PR #1 的既有 head 6c195688a7307b6c2c5d9f4dcd675eab4eff07；CI 51369802849 22/22；main 原 SHA 650d7457a696038b8a569a085edea1842959ee31。沿用 dev/BT-001-prototype 與 Draft PR #1。
+- 已定案永久規範：固定 9:16、360×640 邏輯舞台，依可用空間等比縮放、雙軸置中、橫放仍直式、無整頁捲動；僅指定內部捲動可用；相對位置不變、必要控件可見且座標映射正確。詳 AGENTS、GDD、DECISIONS、TEST_PLAN。
+- 核心玩法、數值、策略與既有測試保持。淘汰 BT-001 舊流動布局及全頁垂直捲動行為；真人試玩與實機仍待確認。本次僅允許版面及座標修正，不合併、不部署、不開始其他批次。
+- 最新實作與 CI 將於本次驗證後回填；下一步首席企劃獨立審查及使用者遊玩驗收。
+- 實際分工：/root/bt0011_layout（UI/Engineering，UTC16:12:24–16:15:15，high requested）；/root/bt0011_qa（獨立 QA，UTC16:13:42腳本至16:15:34完成，high requested）。模型繼承且沒有獨立底層遙測；任務回執、檔案 SHA256、試驗條件、完整表格見 docs/BT-001.1.md。
+- 既有 22/22、Typecheck、Build 通過；獨立八尺寸 8/8，六 touch 模擬兩 desktop mouse，各尺寸均完成取消/短拖、旋轉、製作、補料、結算及重開；實際截圖16張、原始 JSON 已交付並保存於 docs/qa/bt0011-viewport-results.json。新離線 HTML SHA256 075e27ed5d812cc396d9f5dfc2ad55d67108b12267ece1a1dc3b5fcb9413338d，無HTTP；橫轉直保留遊戲狀態。實體機待驗收。

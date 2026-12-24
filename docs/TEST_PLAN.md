@@ -5,3 +5,7 @@
 - 執行 npm ci、typecheck、npm test、npm run build、GitHub Actions；審查以 PR head 為準。沒有正式發佈。
 - 另有 scripts/bt001-browser.mjs，可使用 npm run dev 啟動本地 Vite，再於另一終端設定 CHROMIUM_EXECUTABLE（或 Playwright 已安裝的 Chromium）與 BT001_URL 執行 npm run test:browser -- desktop / mobile。這是本地瀏覽器驗證，不是 GitHub CI 或實機。Linux 若需要特定 Chromium 啟動參數，可用 CHROMIUM_ARGS（JSON 陣列）。
 - mobile-gestures 選項覆蓋觸控取消、單格拖曳、間隔後按鈕反轉（Chromium 模擬，非實機）；零間隔腳本缺合成 click 已記錄，不把它當成功。
+
+## BT-001.1 八尺寸固定舞台驗收
+指定 CSS viewport：320×568、360×640、390×844、430×932、844×390、768×1024、1280×720、1920×1080；逐一量測舞台 offset 360×640、物理比例 9:16、scale=min(viewport width/360, viewport height/640)、水平/垂直中心，確認 document 無上下／左右捲動及必要控件位於舞台內。對每尺寸驗證旋轉、製作、補料、結算、重新開始；桌面滑鼠、手機模擬觸控取消／有效旋轉與按鈕；檢驗 stage transform 之 SVG 座標。保留初始/結算截圖、量測紀錄、既有 unit/typecheck/build/CI。實機仍待驗收。
+重現固定舞台完整 QA：npm ci 後 node scripts/bt0011-viewport.mjs（Chromium 可用時設定 CHROMIUM_EXECUTABLE，或本次本地 bundled Chromium 環境變數 BT0011_BUNDLED_CHROMIUM）。輸出初始/結算 PNG 與 JSON；本批歸一化幾何及八尺寸實際數據見 docs/qa/bt0011-viewport-results.json。框架無實機測試聲明。

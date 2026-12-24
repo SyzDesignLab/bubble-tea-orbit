@@ -1,5 +1,5 @@
 import { createRoot } from 'react-dom/client';
-import { StrictMode, useRef, useState } from 'react';
+import { StrictMode, useLayoutEffect, useRef, useState } from 'react';
 import type { PointerEvent as ReactPointerEvent, KeyboardEvent as ReactKeyboardEvent } from 'react';
 import { applyAction, createGame, DRINKS, INGREDIENTS, inspectPorts, PORTS, refillQuote, summarize } from './game';
 import type { Action, GameState, IngredientId, Ring, Slot } from './game';
@@ -22,6 +22,8 @@ const PALETTE: Record<IngredientId, { color: string; glyph: string; short: strin
 };
 
 const CENTER = 200;
+const DESIGN_WIDTH = 360;
+const DESIGN_HEIGHT = 640;
 const DRAG_THRESHOLD = 30; // half a sector; at most one discrete step per gesture
 const TAP_DISTANCE = 8;
 type Selection = { ring: Ring; index: number };
@@ -101,7 +103,7 @@ function RingBoard({
     const position = positionAt(svg.current, event.clientX, event.clientY);
     const angle = Math.atan2(position.y, position.x) * 180 / Math.PI;
     gesture.current = { ring, index, pointerId: event.pointerId, lastAngle: angle, delta: 0,
-      startX: event.clientX, startY: event.clientY, maxDistance: 0 };
+      startX: position.x, startY: position.y, maxDistance: 0 };
     try { svg.current.setPointerCapture(event.pointerId); } catch { /* fallback: cancel on leave */ }
   }
   function releaseGesture(pointerId: number) {
@@ -120,7 +122,10 @@ function RingBoard({
     const angle = Math.atan2(position.y, position.x) * 180 / Math.PI;
     current.delta += shortestDelta(angle, current.lastAngle);
     current.lastAngle = angle;
-    current.maxDistance = Math.max(current.maxDistance, Math.hypot(event.clientX - current.startX, event.clientY - current.startY));
+    // Compute travel in logical stage pixels, not scaled viewport pixels.
+    const logicalPixelsPerUnit = svg.current.clientWidth / svg.current.viewBox.baseVal.width;
+    current.maxDistance = Math.max(current.maxDistance,
+      Math.hypot(position.x - current.startX, position.y - current.startY) * logicalPixelsPerUnit);
   }
   function move(event: ReactPointerEvent<SVGSVGElement>) {
     if (gesture.current?.pointerId === event.pointerId) event.preventDefault();
@@ -346,6 +351,35 @@ function Game() {
   </main>;
 }
 
+/** Keep a single 360 × 640 coordinate system for both play and settlement. */
+function GameViewport() {
+  const viewport = useRef<HTMLDivElement>(null);
+  const [scale, setScale] = useState(() =>
+    Math.min(window.innerWidth / DESIGN_WIDTH, window.innerHeight / DESIGN_HEIGHT));
+  useLayoutEffect(() => {
+    const element = viewport.current;
+    if (!element) return;
+    const fit = () => {
+      const { width, height } = element.getBoundingClientRect();
+      setScale(Math.min(width / DESIGN_WIDTH, height / DESIGN_HEIGHT));
+    };
+    fit();
+    const observer = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(fit);
+    observer?.observe(element);
+    window.addEventListener('resize', fit);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener('resize', fit);
+    };
+  }, []);
+  return <div className="game-viewport" ref={viewport} data-testid="game-viewport">
+    <div className="game-stage" data-testid="fixed-stage" data-scale={scale}
+      style={{ transform: `translate(-50%, -50%) scale(${scale})` }}>
+      <Game />
+    </div>
+  </div>;
+}
+
 const root = document.getElementById('root');
 if (!root) throw new Error('Missing root element');
-createRoot(root).render(<StrictMode><Game /></StrictMode>);
+createRoot(root).render(<StrictMode><GameViewport /></StrictMode>);
