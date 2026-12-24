@@ -49,3 +49,11 @@ BT-000 已獨立審查通過；使用者正式授權 BT-001 範圍但未授權�
 - 交接指令：請獨立審查 SyzDesignLab/bubble-tea-orbit BT-001.3 PR #1 最新 head，先讀 AGENTS、HANDOFF、GDD、DECISIONS、TEST_PLAN、BT-001.3，核對 Public、Pages 部署環境／CI 和 live build-info SHA、noreply metadata、固定 9:16 手機與電腦操作，不合併、不付費、不啟動新批次。
 
 - root 本地整合已通過 24/24、Typecheck、正常與 Pages 專用 Build；模擬 SHA 標記通過。遠端部署仍待驗證。
+
+
+## BT-001.3 首次正式部署與驗證（2026-12-24）
+- 13 筆 GitHub 網頁提交（bacf736 至 6213ae2）完整核對：author 使用帳號專屬 users.noreply.github.com，committer 使用 GitHub 系統 noreply@github.com。原 Git 歷史不改，沒有 CLI 授權或其他庫修改。使用者只授權本工單暫時啟用帳號 Email 隱私設定，完成提交後須恢復原關閉狀態。
+- 已驗證的首次部署 commit：6213ae2e586d825f796821fc99e8014d6c44761a，Push CI [51573348535](https://github.com/SyzDesignLab/bubble-tea-orbit/actions/runs/51573348535) bootstrap job 159397183113 24/24、0 fail、Typecheck、通常及 Pages Build 全部通過；deploy job 159397379459 成功。實際公開 build-info.json 回傳同 SHA、runId 51573348535。PR CI 51573358867 目前執行中；最新狀態以 PR Checks 為準。
+- 固定試玩：https://syzdesignlab.github.io/bubble-tea-orbit/ 。實際線上 Chrome 操作三杯，331 現金／39 回合；1363×936 視窗，360×640 邏輯舞台，526.5×936 置中、9:16、無整頁捲動。真實 URL 下載的 HTML/CSS/JS 與 SHA marker 另以本地鏡像運行八尺寸瀏覽器回歸，8/8 通過；包含六個觸控模擬及兩個桌面滑鼠、橫放、取消/短拖、旋轉、三杯、補料、結算與重開。直接 headless 網路受環境限制，鏡像測試不是八種實機線上驗收。真實手機仍待使用者操作驗收，尤其 844×390 橫放的文字及按鍵舒適性。
+- 部署靜態資源 SHA256：index.html e8fb48424e30ccb7402b2f7e26756f253ec2cc63f25c943221653fed3999fbf4；CSS 506d1361d66c6c8a4606bdbedd129d6abaccd5b96c1f4a96ec1a556e5f138fd3；JS cae3fcac966a3ab676b9e806ad7b3b268006dadd03dd1d01b34a8b4a235d5900。交接提交只修改文件；由 Git 事件再部署同一遊戲資源，最終 head、CI、部署 SHA 於 PR #1 最終說明及 build-info.json 核對。
+- 已完成：公開審查、Public、Pages、CI 部署、實際線上操作、八尺寸模擬；待首席企劃獨立審查及手機實機驗收。PR #1 仍 Draft、main 未改，不啟動其他工單、不合併、不付費。
