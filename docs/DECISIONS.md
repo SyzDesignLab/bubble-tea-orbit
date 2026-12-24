@@ -14,3 +14,7 @@
 
 ## BT-001.1 固定舞台（2026-12-24 正式定案）
 Creative Director 授權固定 9:16、360×640；取可用視窗的等比縮放並雙軸置中，直／橫、手機、平板、電腦皆相同版面與相對比例；禁止整頁捲動、裁切、重疊和隱藏必要控件，指定內部彈窗／清單例外；滑鼠及觸控映射正確。此前 BT-001 依視窗寬度流動布局／小視窗可能全頁捲動屬已淘汰規範。本批只調整版面與座標，遊戲玩法、經濟及候選數值不改。
+
+
+## BT-001.3 部署方案變更（2026-12-24 已定案）
+BT-001.2 評估後曾選 Cloudflare Workers Static Assets + Access，後由 Creative Director 取消；未建立 Cloudflare 帳號、Worker 或部署。現改用既有本庫 Public + 免費 GitHub Pages。使用者接受既有 commit Email 曝光，不改寫歷史；公開前審查未發現其他敏感資料，後續新增 commits 須使用 GitHub noreply author/committer。固定網頁以 CI 成功的已授權 dev 分支事件更新，無需合併 main；不付費、不新增排程、不新增庫。
