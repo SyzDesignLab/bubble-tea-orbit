@@ -29,6 +29,12 @@ BT-000 已獨立審查通過；使用者正式授權 BT-001 範圍但未授權�
 - 開發基準：BT-001 PR #1 的既有 head 6c195688a7307b6c2c5d9f4dcd675eab4eff07；CI 51369802849 22/22；main 原 SHA 650d7457a696038b8a569a085edea1842959ee31。沿用 dev/BT-001-prototype 與 Draft PR #1。
 - 已定案永久規範：固定 9:16、360×640 邏輯舞台，依可用空間等比縮放、雙軸置中、橫放仍直式、無整頁捲動；僅指定內部捲動可用；相對位置不變、必要控件可見且座標映射正確。詳 AGENTS、GDD、DECISIONS、TEST_PLAN。
 - 核心玩法、數值、策略與既有測試保持。淘汰 BT-001 舊流動布局及全頁垂直捲動行為；真人試玩與實機仍待確認。本次僅允許版面及座標修正，不合併、不部署、不開始其他批次。
-- 最新實作與 CI 將於本次驗證後回填；下一步首席企劃獨立審查及使用者遊玩驗收。
+- 實作及遠端 CI 已回填於下方；下一步首席企劃獨立審查及使用者遊玩驗收。
 - 實際分工：/root/bt0011_layout（UI/Engineering，UTC16:12:24–16:15:15，high requested）；/root/bt0011_qa（獨立 QA，UTC16:13:42腳本至16:15:34完成，high requested）。模型繼承且沒有獨立底層遙測；任務回執、檔案 SHA256、試驗條件、完整表格見 docs/BT-001.1.md。
 - 既有 22/22、Typecheck、Build 通過；獨立八尺寸 8/8，六 touch 模擬兩 desktop mouse，各尺寸均完成取消/短拖、旋轉、製作、補料、結算及重開；實際截圖16張、原始 JSON 已交付並保存於 docs/qa/bt0011-viewport-results.json。新離線 HTML SHA256 075e27ed5d812cc396d9f5dfc2ad55d67108b12267ece1a1dc3b5fcb9413338d，無HTTP；橫轉直保留遊戲狀態。實體機待驗收。
+
+## BT-001.1 正式提交與 CI（2026-12-24）
+- 實作 commit 8e4bebd7200be5a73bc22984876a886cf4e6f75f；dev/BT-001-prototype；Draft PR #1（未合併）：https://github.com/SyzDesignLab/bubble-tea-orbit/pull/1 。main 保持 650d7457a696038b8a569a085edea1842959ee31。
+- PR CI 51502555679（https://github.com/SyzDesignLab/bubble-tea-orbit/actions/runs/51502555679），job 159164445768 成功。日誌證實測試用 merge snapshot 1cbf6210f44e6da71a81eb7249910d6704f5b2a7 對應上述 head/base；22/22、0 fail，tsc --noEmit＋Vite build 成功，未實際合併 main。
+- 本機八尺寸 8/8、22/22、Typecheck/Build 通過；已交付離線試玩、16 PNG 與原始 JSON。只回填文件，遊戲程式不變；最新文件 commit 與 CI 以 PR Head/Checks 核對。
+- 最新交接指令：請獨立審查 BT-001.1 PR #1 最新 head，閱讀 AGENTS、HANDOFF、GDD、DECISIONS、BT-001.1、TEST_PLAN、docs/qa/bt0011-viewport-results.json；核對 360×640、9:16、八尺寸、滑鼠/觸控座標和核心規則不變，區分瀏覽器模擬與實機驗收。BT-001.3 已另獲私人試玩部署授權，須確認本批最新 CI 通過、完成空白安全驗證後才可部署；不可合併、公開或付費。
