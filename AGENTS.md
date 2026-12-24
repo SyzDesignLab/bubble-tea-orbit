@@ -26,3 +26,11 @@
 - 禁止整頁上下及左右捲動、裁切、重疊或隱藏必要操作；只有企劃指定之清單、對話框及彈窗內部可獨立捲動。
 - 縮放後的滑鼠／觸控應映射至邏輯座標；必須驗證不同尺寸、橫放、旋轉、製作、補料、結算和重開。
 - 開發／審查均遵守，除非 Creative Director 明確授權更改。不可影響其他遊戲。
+
+## BT-001.3 永久公開試玩與提交隱私規範（2026-12-24 已定案）
+- Creative Director 已授權本庫 Public 與 GitHub Pages 試玩；原私人庫、Cloudflare Workers/Access 方案已被取代。不得改寫歷史或影響其他專案、合併 PR、額外付費或新增 dot 輪詢。
+- 公開前須審查所有分支、提交歷史、文件及相關 metadata；既有私人 Email 曝光已獲明確接受，但其他個人敏感資料、密碼、API Key、Token 一律停止公開並回報。不得在新檔案／日誌／部署中記載這些資料或私人附件連結。
+- 所有後續人工及代理新提交必須使用 GitHub noreply 匿名 Email 作為 author 與 committer；採本庫 local git config（不得擅改其他庫或全域設定）。提交前確認身份，推送前檢查 git show 的 author/committer；推送後核對實際 Git metadata。GitHub 自動生成的檢查用 merge snapshot 非人工提交；若工具不能指定 noreply，不得用該工具建立新 commit。
+- 固定試玩入口：https://syzdesignlab.github.io/bubble-tea-orbit/ 。GitHub Pages Source=GitHub Actions；github-pages 環境只允許已授權的 dev/BT-001-prototype 分支；新分支切換需明確授權。PR/main/Fork 不自動部署。
+- Push 事件先以精確 SHA 跑測試、Typecheck、Build，驗證 Pages 路徑後才上傳 dist；部署前再次比對分支最新 SHA，部署串行，前置 CI 失敗則保留上一個成功版本。只部署已驗證的靜態資源，記錄 build-info.json、CI/run 與部署 SHA；遠端未核對不可宣稱成功。
+- 保持 360×640 邏輯舞台、9:16 固定視窗。每批交接記錄實際網頁與手機／電腦驗證結果，區分模擬與實機。
